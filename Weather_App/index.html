@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast App | Live Temperature, AQI & Weekly Outlook</title>
+
+    <!-- SEO & Social Meta Tags -->
+    <meta name="description" content="Check live weather conditions, temperature, Air Quality Index (AQI), precipitation, humidity, wind speed, and a 4-day animated forecast.">
+    <meta name="keywords" content="weather app, live weather forecast, AQI, air quality index, temperature, humidity, wind speed, precipitation">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1e293b">
+    <meta property="og:title" content="Weather Forecast App | Live Temperature, AQI & Weekly Outlook">
+    <meta property="og:description" content="Real-time weather and AQI updates with dynamic weather scenes and a 4-day forecast.">
+    <meta property="og:type" content="website">
+
+    <!-- Inline SVG Weather App Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3ClinearGradient id='sun' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fde047'/%3E%3Cstop offset='100%25' stop-color='%23f97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Ccircle cx='43' cy='23' r='10' fill='url(%23sun)'/%3E%3Cpath d='M20 48H44A9 9 0 0 0 44 30A12 12 0 0 0 20 30A9 9 0 0 0 20 48Z' fill='%23ffffff'/%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main class="weather-card" aria-label="Weather Forecast Dashboard">
+
+        <!-- Left Panel: Current Weather + Dynamic Animated Scene -->
+        <article class="current-weather" id="current-weather" data-weather="sunny">
+            <figure class="weather-scene" aria-hidden="true">
+                <span class="scene-sun"></span>
+                <span class="scene-cloud cloud-1"></span>
+                <span class="scene-cloud cloud-2"></span>
+                <span class="scene-rain rain-1"></span>
+                <span class="scene-rain rain-2"></span>
+                <span class="scene-snow snow-1"></span>
+                <span class="scene-snow snow-2"></span>
+                <span class="scene-fog"></span>
+                <span class="scene-lightning"></span>
+                <span class="scene-landscape"></span>
+            </figure>
+
+            <header class="today-info">
+                <h2 class="day-name" id="day-name">--</h2>
+                <time datetime="" class="date" id="date-text">Loading...</time>
+                <address class="location">
+                    <i class="ri-map-pin-2-line" aria-hidden="true"></i>
+                    <span id="location-text">Paris, FR</span>
+                </address>
+            </header>
+
+            <section class="today-weather" aria-label="Current Temperature">
+                <i class="ri-sun-line weather-icon" id="weather-icon" aria-hidden="true"></i>
+                <h1 class="weather-temp" id="weather-temp">--°C</h1>
+                <p class="weather-condition" id="weather-condition">--</p>
+            </section>
+        </article>
+
+        <!-- Right Panel: Metrics, AQI, 4-Day Forecast & Search -->
+        <section class="weather-details" aria-label="Weather Details and Forecast">
+            <dl class="day-metrics" aria-label="Atmospheric and Air Quality Conditions">
+                <dt>Precipitation</dt>
+                <dd id="precipitation-val">--%</dd>
+
+                <dt>Humidity</dt>
+                <dd id="humidity-val">--%</dd>
+
+                <dt>Wind Speed</dt>
+                <dd id="wind-val">-- km/h</dd>
+
+                <dt>Air Quality (AQI)</dt>
+                <dd class="aqi-cell">
+                    <span id="aqi-val">--</span>
+                    <span class="aqi-badge" id="aqi-badge">--</span>
+                </dd>
+            </dl>
+
+            <ul class="days-list" id="days-list" aria-label="4-Day Weather Forecast"></ul>
+
+            <footer class="action-bar">
+                <form class="search-form" id="search-form" role="search">
+                    <input
+                        type="search"
+                        id="city-input"
+                        class="city-input"
+                        placeholder="Search city (e.g.,Delhi, Gurugram)..."
+                        aria-label="Enter city name"
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="loc-button" aria-label="Search Location">
+                        <i class="ri-search-line" aria-hidden="true"></i>
+                        <span>Search</span>
+                    </button>
+                </form>
+                <p class="status-msg" id="status-msg" role="status" aria-live="polite"></p>
+            </footer>
+        </section>
+
+    </main>
+</body>
+
+</html>

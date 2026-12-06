@@ -1,0 +1,687 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --surface: #273449;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-start: #38bdf8;
+    --accent-end: #3b82f6;
+    --radius-lg: 1.65rem;
+    --radius-md: 1rem;
+}
+
+/* Base scale (1080p / Laptops) */
+html {
+    font-size: 16px;
+}
+
+/* 2K Monitors at 125% scaling or 1600px+ screens (~960px card) */
+@media (min-width: 1600px) {
+    html {
+        font-size: 20px;
+    }
+}
+
+/* 2K Monitors at 100% scaling (2560px) & 4K (~1150px card) */
+@media (min-width: 2200px) {
+    html {
+        font-size: 24px;
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: radial-gradient(circle at top left, #1e3a5f 0%, var(--bg-dark) 60%);
+    color: var(--text-primary);
+}
+
+/* Main Card Container */
+.weather-card {
+    display: flex;
+    width: 100%;
+    max-width: 48rem;
+    min-height: 29rem;
+    background-color: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 1.6rem 3.2rem -0.75rem rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Left Panel & Weather Background Themes */
+.current-weather {
+    position: relative;
+    width: 20rem;
+    flex-shrink: 0;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 1rem 2.2rem rgba(0, 0, 0, 0.35);
+    transform: scale(1.03);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.6s ease;
+    cursor: pointer;
+    background: linear-gradient(150deg, #0ea5e9 0%, #2563eb 55%, #1e3a8a 100%);
+}
+
+.current-weather:hover {
+    transform: scale(1.055) perspective(1200px) rotateY(4deg);
+    box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.45);
+}
+
+.current-weather[data-weather="sunny"] {
+    background: linear-gradient(155deg, #f59e0b 0%, #0ea5e9 52%, #1d4ed8 100%);
+}
+
+.current-weather[data-weather="partly-cloudy"] {
+    background: linear-gradient(155deg, #38bdf8 0%, #3b82f6 55%, #1e3a8a 100%);
+}
+
+.current-weather[data-weather="cloudy"] {
+    background: linear-gradient(155deg, #64748b 0%, #475569 55%, #1e293b 100%);
+}
+
+.current-weather[data-weather="rain"] {
+    background: linear-gradient(155deg, #334155 0%, #1e3a5f 55%, #0f172a 100%);
+}
+
+.current-weather[data-weather="thunderstorm"] {
+    background: linear-gradient(155deg, #1e1b4b 0%, #312e81 48%, #090d16 100%);
+}
+
+.current-weather[data-weather="snow"] {
+    background: linear-gradient(155deg, #7dd3fc 0%, #38bdf8 45%, #1e3a8a 100%);
+}
+
+.current-weather[data-weather="fog"] {
+    background: linear-gradient(155deg, #94a3b8 0%, #64748b 55%, #334155 100%);
+}
+
+/* Animated Weather Scene Layer */
+.weather-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.weather-scene span {
+    position: absolute;
+    display: block;
+}
+
+/* Scenic Mountain Horizon Silhouette */
+.scene-landscape {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 44%;
+    opacity: 0.45;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 140' preserveAspectRatio='none'%3E%3Cpath d='M0 140 L0 88 L55 52 L115 86 L185 38 L255 82 L320 55 L320 140 Z' fill='%230f172a' fill-opacity='0.55'/%3E%3Cpath d='M0 140 L0 106 L75 74 L148 104 L225 66 L320 98 L320 140 Z' fill='%23020617' fill-opacity='0.75'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+}
+
+/* Glowing Sun */
+.scene-sun {
+    top: -2rem;
+    right: -1.75rem;
+    width: 9rem;
+    height: 9rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fef08a 0%, #facc15 35%, rgba(250, 204, 21, 0.25) 62%, transparent 75%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.current-weather[data-weather="sunny"] .scene-sun,
+.current-weather[data-weather="partly-cloudy"] .scene-sun {
+    opacity: 1;
+    animation: sunPulse 4.5s ease-in-out infinite;
+}
+
+/* Drifting Clouds */
+.scene-cloud {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    filter: blur(1px);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.scene-cloud::before,
+.scene-cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud-1 {
+    top: 2.6rem;
+    left: -8.5rem;
+    width: 7.5rem;
+    height: 2.25rem;
+}
+
+.cloud-1::before {
+    width: 3.25rem;
+    height: 3.25rem;
+    top: -1.35rem;
+    left: 1.1rem;
+}
+
+.cloud-1::after {
+    width: 2.4rem;
+    height: 2.4rem;
+    top: -0.9rem;
+    right: 1.1rem;
+}
+
+.cloud-2 {
+    top: 6.5rem;
+    left: -9.5rem;
+    width: 9rem;
+    height: 2.5rem;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.cloud-2::before {
+    width: 3.75rem;
+    height: 3.75rem;
+    top: -1.6rem;
+    left: 1.5rem;
+}
+
+.cloud-2::after {
+    width: 2.75rem;
+    height: 2.75rem;
+    top: -1rem;
+    right: 1.4rem;
+}
+
+.current-weather[data-weather="partly-cloudy"] .scene-cloud,
+.current-weather[data-weather="cloudy"] .scene-cloud,
+.current-weather[data-weather="rain"] .scene-cloud,
+.current-weather[data-weather="thunderstorm"] .scene-cloud,
+.current-weather[data-weather="snow"] .scene-cloud {
+    opacity: 1;
+}
+
+.current-weather[data-weather="partly-cloudy"] .cloud-1,
+.current-weather[data-weather="cloudy"] .cloud-1,
+.current-weather[data-weather="rain"] .cloud-1,
+.current-weather[data-weather="thunderstorm"] .cloud-1,
+.current-weather[data-weather="snow"] .cloud-1 {
+    animation: driftCloud 16s linear infinite;
+}
+
+.current-weather[data-weather="cloudy"] .cloud-2,
+.current-weather[data-weather="rain"] .cloud-2,
+.current-weather[data-weather="thunderstorm"] .cloud-2,
+.current-weather[data-weather="snow"] .cloud-2 {
+    animation: driftCloud 24s linear infinite -10s;
+}
+
+.current-weather[data-weather="rain"] .scene-cloud,
+.current-weather[data-weather="thunderstorm"] .scene-cloud {
+    background: rgba(15, 23, 42, 0.45);
+}
+
+/* Falling Rain Streaks */
+.scene-rain {
+    inset: -4rem 0 0 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg stroke='%23bae6fd' stroke-width='1.5' stroke-linecap='round' opacity='0.55'%3E%3Cline x1='14' y1='4' x2='8' y2='22'/%3E%3Cline x1='46' y1='14' x2='40' y2='32'/%3E%3Cline x1='28' y1='38' x2='22' y2='56'/%3E%3Cline x1='58' y1='42' x2='52' y2='60'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 4rem 4rem;
+}
+
+.rain-2 {
+    background-size: 5.75rem 5.75rem;
+    opacity: 0;
+}
+
+.current-weather[data-weather="rain"] .rain-1,
+.current-weather[data-weather="thunderstorm"] .rain-1 {
+    opacity: 0.85;
+    animation: fallRain 0.65s linear infinite;
+}
+
+.current-weather[data-weather="rain"] .rain-2,
+.current-weather[data-weather="thunderstorm"] .rain-2 {
+    opacity: 0.5;
+    animation: fallRain 0.95s linear infinite;
+}
+
+/* Falling Snowflakes */
+.scene-snow {
+    inset: -6rem 0 0 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='18' cy='20' r='2.4' opacity='0.85'/%3E%3Ccircle cx='65' cy='12' r='1.8' opacity='0.65'/%3E%3Ccircle cx='84' cy='52' r='2.8' opacity='0.9'/%3E%3Ccircle cx='38' cy='66' r='2' opacity='0.7'/%3E%3Ccircle cx='14' cy='86' r='1.6' opacity='0.6'/%3E%3Ccircle cx='62' cy='88' r='2.5' opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 6.25rem 6.25rem;
+}
+
+.snow-2 {
+    background-size: 8.75rem 8.75rem;
+}
+
+.current-weather[data-weather="snow"] .snow-1 {
+    opacity: 0.9;
+    animation: fallSnow 4.5s linear infinite;
+}
+
+.current-weather[data-weather="snow"] .snow-2 {
+    opacity: 0.55;
+    animation: fallSnowSlow 7.5s linear infinite;
+}
+
+/* Rolling Fog */
+.scene-fog {
+    inset: 0;
+    opacity: 0;
+    background:
+        linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%) 0 30% / 200% 4.5rem no-repeat,
+        linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%) 0 65% / 200% 5.5rem no-repeat;
+    transition: opacity 0.5s ease;
+}
+
+.current-weather[data-weather="fog"] .scene-fog {
+    opacity: 1;
+    animation: driftFog 9s ease-in-out infinite alternate;
+}
+
+/* Lightning Flash */
+.scene-lightning {
+    inset: 0;
+    background: rgba(255, 255, 255, 0.75);
+    opacity: 0;
+}
+
+.current-weather[data-weather="thunderstorm"] .scene-lightning {
+    animation: lightningFlash 5.5s infinite;
+}
+
+/* Left Panel Foreground Text */
+.today-info,
+.today-weather {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.day-name {
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.date {
+    display: block;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.88);
+    margin-top: 0.25rem;
+}
+
+.location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    font-style: normal;
+    font-size: 0.9rem;
+    background: rgba(15, 23, 42, 0.32);
+    backdrop-filter: blur(8px);
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.weather-icon {
+    font-size: 4.2rem;
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+    color: #ffffff;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.current-weather[data-weather="sunny"] .weather-icon {
+    color: #fde047;
+}
+
+.weather-temp {
+    font-size: 3.4rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.weather-condition {
+    font-size: 1.12rem;
+    font-weight: 500;
+    opacity: 0.95;
+    margin-top: 0.25rem;
+}
+
+/* Right Panel */
+.weather-details {
+    flex: 1;
+    padding: 2.1rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+/* Key-Value Metrics + AQI Badge */
+.day-metrics {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 0.85rem;
+    align-items: center;
+}
+
+.day-metrics dt {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.day-metrics dd {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+}
+
+.aqi-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.aqi-badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background-color: var(--surface);
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+.aqi-good {
+    background-color: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+}
+
+.aqi-moderate {
+    background-color: rgba(234, 179, 8, 0.2);
+    color: #facc15;
+}
+
+.aqi-sensitive {
+    background-color: rgba(249, 115, 22, 0.22);
+    color: #fb923c;
+}
+
+.aqi-unhealthy {
+    background-color: rgba(239, 68, 68, 0.22);
+    color: #f87171;
+}
+
+.aqi-very-unhealthy {
+    background-color: rgba(168, 85, 247, 0.24);
+    color: #c084fc;
+}
+
+.aqi-hazardous {
+    background-color: rgba(190, 18, 60, 0.3);
+    color: #fda4af;
+}
+
+/* 4-Day Forecast List */
+.days-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.7rem;
+}
+
+.days-list li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 1rem 0.65rem;
+    background-color: var(--surface);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.days-list li i {
+    font-size: 1.65rem;
+    color: var(--accent-start);
+    transition: color 0.25s ease;
+}
+
+.days-list li time {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    transition: color 0.25s ease;
+}
+
+.days-list li .day-temp {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.days-list li:hover,
+.days-list li.active {
+    background-color: var(--text-primary);
+    color: var(--bg-dark);
+    transform: translateY(-0.25rem);
+    box-shadow: 0 0.65rem 1.25rem rgba(0, 0, 0, 0.25);
+}
+
+.days-list li:hover i,
+.days-list li.active i {
+    color: var(--accent-end);
+}
+
+.days-list li:hover time,
+.days-list li.active time {
+    color: #475569;
+}
+
+/* Search Form & GPS Button */
+.search-form {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+}
+
+.gps-button {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: var(--surface);
+    color: var(--accent-start);
+    font-size: 1.15rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.gps-button:hover {
+    background-color: var(--accent-start);
+    color: var(--bg-dark);
+    transform: scale(1.06);
+}
+
+.gps-button.locating i {
+    display: inline-block;
+    animation: spinLocate 1s linear infinite;
+}
+
+.city-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: var(--surface);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.city-input::placeholder {
+    color: var(--text-muted);
+}
+
+.city-input:focus {
+    border-color: var(--accent-start);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.loc-button {
+    padding: 0.75rem 1.25rem;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent-start) 0%, var(--accent-end) 100%);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    box-shadow: 0 0.5rem 1.25rem rgba(59, 130, 246, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.loc-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.75rem 1.5rem rgba(59, 130, 246, 0.45);
+    filter: brightness(1.06);
+}
+
+.loc-button:active {
+    transform: translateY(0);
+}
+
+.status-msg {
+    min-height: 1.15rem;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.status-msg.error {
+    color: #f87171;
+}
+
+/* Animations */
+@keyframes spinLocate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes sunPulse {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.14); opacity: 1; }
+}
+
+@keyframes driftCloud {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(35rem); }
+}
+
+@keyframes fallRain {
+    0% { background-position: 0 0; }
+    100% { background-position: -2rem 8rem; }
+}
+
+@keyframes fallSnow {
+    0% { background-position: 0 0; }
+    100% { background-position: 1.5rem 12.5rem; }
+}
+
+@keyframes fallSnowSlow {
+    0% { background-position: 0 0; }
+    100% { background-position: -1.5rem 8.75rem; }
+}
+
+@keyframes driftFog {
+    0% { background-position: 0% 30%, 100% 65%; }
+    100% { background-position: 100% 30%, 0% 65%; }
+}
+
+@keyframes lightningFlash {
+    0%, 86%, 100% { opacity: 0; }
+    88% { opacity: 0.65; }
+    90% { opacity: 0; }
+    92% { opacity: 0.4; }
+    95% { opacity: 0; }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .weather-scene span {
+        animation: none !important;
+    }
+}
+
+/* Mobile Responsive Layout */
+@media (max-width: 680px) {
+    html {
+        font-size: 15px;
+    }
+
+    .weather-card {
+        flex-direction: column;
+        max-width: 27rem;
+    }
+
+    .current-weather {
+        width: 100%;
+        min-height: 19rem;
+        transform: none;
+    }
+
+    .current-weather:hover {
+        transform: none;
+    }
+
+    .weather-details {
+        padding: 1.65rem 1.4rem;
+    }
+}

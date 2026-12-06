@@ -4,12 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Mini Projects</title>
-    
+    <title>My Mini Projects | Angrej Singh</title>
+
+    <!-- SEO & Social Meta Tags -->
+    <meta name="description" content="A curated collection of interactive web development mini projects by Angrej Singh, including a Weather App, Image Editor, Typing Game, and more.">
+    <meta name="author" content="Angrej Singh">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:title" content="My Mini Projects | Angrej Singh">
+    <meta property="og:description" content="Explore interactive frontend and JavaScript mini projects built by Angrej Singh.">
+    <meta property="og:type" content="website">
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="https://github.com/engg-angrejsingh.png">
-    
+
+    <!-- Font Preconnect for Faster Loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Prevent Dark/Light Mode Flash Before First Paint -->
+    <script>
+        (() => {
+            const savedTheme = localStorage.getItem("theme");
+            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+        })();
+    </script>
+
     <style>
         :root {
             /* Light Mode */
@@ -38,15 +59,13 @@
                 inset 4px 4px 10px rgba(0, 0, 0, 0.2),
                 inset -4px -4px 10px rgba(255, 255, 255, 0.2);
 
-            --clay-input-inset: 
-                inset 4px 4px 8px rgba(163, 177, 198, 0.5), 
+            --clay-input-inset:
+                inset 4px 4px 8px rgba(163, 177, 198, 0.5),
                 inset -4px -4px 8px rgba(255, 255, 255, 0.9);
-                
-            --nav-bg: rgba(226, 232, 240, 0.75);
+
+            --nav-bg: rgba(226, 232, 240, 0.78);
             --dropdown-bg: rgba(248, 250, 252, 0.95);
-            
-            /* Smooth Global Transition Variable */
-            --theme-transition: background-color 0.5s ease, background 0.5s ease, color 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+            --theme-transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
         }
 
         /* Dark Mode Override */
@@ -76,12 +95,16 @@
                 inset 4px 4px 10px rgba(0, 0, 0, 0.4),
                 inset -4px -4px 10px rgba(255, 255, 255, 0.05);
 
-            --clay-input-inset: 
-                inset 4px 4px 8px rgba(0, 0, 0, 0.5), 
+            --clay-input-inset:
+                inset 4px 4px 8px rgba(0, 0, 0, 0.5),
                 inset -4px -4px 8px rgba(255, 255, 255, 0.05);
 
-            --nav-bg: rgba(15, 23, 42, 0.75);
+            --nav-bg: rgba(15, 23, 42, 0.78);
             --dropdown-bg: rgba(30, 41, 59, 0.95);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
         }
 
         body {
@@ -111,12 +134,6 @@
             transition: var(--theme-transition);
         }
 
-        .nav-logo {
-            display: flex;
-            align-items: center;
-        }
-
-        /* Logo Ring Animation Wrapper */
         .nav-logo a {
             position: relative;
             display: flex;
@@ -128,21 +145,15 @@
             text-decoration: none;
         }
 
-        /* The Spinning Dashed Ring */
         .nav-logo a::before {
-            content: '';
+            content: "";
             position: absolute;
             inset: 0;
             border-radius: 50%;
             border: 2px dashed var(--accent);
             animation: spinRing 8s linear infinite;
             opacity: 0.8;
-            transition: var(--theme-transition);
-        }
-
-        @keyframes spinRing {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            transition: border-color 0.35s ease;
         }
 
         .nav-logo img {
@@ -151,8 +162,7 @@
             border-radius: 50%;
             object-fit: cover;
             box-shadow: var(--clay-shadow);
-            transition: transform 0.3s ease, var(--theme-transition);
-            cursor: pointer;
+            transition: transform 0.3s ease;
             position: relative;
             z-index: 2;
         }
@@ -162,13 +172,13 @@
         }
 
         .nav-logo a:hover::before {
-            animation-duration: 4s; /* Spins faster on hover */
+            animation-duration: 4s;
             border-color: var(--blue-dot);
         }
 
         .nav-search {
             flex-grow: 1;
-            max-width: 400px;
+            max-width: 420px;
             margin: 0 20px;
             position: relative;
         }
@@ -180,12 +190,11 @@
             border: none;
             background-color: var(--card-bg);
             color: var(--text-main);
-            font-family: "Poppins", sans-serif;
+            font-family: inherit;
             font-size: 14px;
             box-shadow: var(--clay-input-inset);
             outline: none;
             transition: var(--theme-transition);
-            box-sizing: border-box;
         }
 
         .nav-search input::placeholder {
@@ -209,7 +218,6 @@
             stroke-linecap: round;
             stroke-linejoin: round;
             pointer-events: none;
-            transition: stroke 0.5s ease;
         }
 
         .nav-actions {
@@ -227,7 +235,7 @@
             position: absolute;
             top: 60px;
             right: 0;
-            width: 300px;
+            width: 310px;
             background: var(--dropdown-bg);
             backdrop-filter: blur(10px);
             border-radius: 20px;
@@ -236,7 +244,7 @@
             opacity: 0;
             visibility: hidden;
             transform: translateY(-10px);
-            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, var(--theme-transition);
+            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
             z-index: 200;
         }
 
@@ -260,7 +268,7 @@
             padding: 12px;
             border-radius: 12px;
             font-size: 13px;
-            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05);
+            box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.05);
             transition: var(--theme-transition);
         }
 
@@ -274,14 +282,14 @@
             margin: 0;
             color: var(--text-main);
             font-family: monospace;
-            background: rgba(0,0,0,0.05);
+            background: rgba(0, 0, 0, 0.05);
             padding: 4px 6px;
             border-radius: 4px;
-            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         [data-theme="dark"] .notif-item p {
-            background: rgba(255,255,255,0.05);
+            background: rgba(255, 255, 255, 0.05);
         }
 
         .notif-time {
@@ -304,13 +312,13 @@
             align-items: center;
             cursor: pointer;
             box-shadow: var(--clay-shadow);
-            transition: transform 0.3s ease, var(--theme-transition);
+            transition: transform 0.25s ease, var(--theme-transition);
             color: var(--text-main);
             position: relative;
         }
 
         .icon-btn:hover {
-            transform: scale(1.05);
+            transform: scale(1.06);
         }
 
         .icon-btn:active {
@@ -328,6 +336,10 @@
             stroke-linejoin: round;
         }
 
+        .theme-toggle.spinning svg {
+            animation: spinRing 0.45s ease;
+        }
+
         .blue-dot {
             position: absolute;
             top: 10px;
@@ -336,50 +348,58 @@
             height: 8px;
             background-color: var(--blue-dot);
             border-radius: 50%;
-            box-shadow: 0 0 5px var(--blue-dot);
+            box-shadow: 0 0 6px var(--blue-dot);
             transition: opacity 0.3s ease;
+        }
+
+        .blue-dot.hidden {
+            opacity: 0;
+            pointer-events: none;
         }
 
         /* --- Header / Hero --- */
         header {
             text-align: center;
-            padding: 50px 20px 30px;
+            padding: 50px 20px 25px;
         }
 
         header h1 {
-            font-size: 42px;
+            font-size: clamp(32px, 4vw, 46px);
             font-weight: 700;
-            margin-bottom: 10px;
+            margin: 0 0 10px;
             color: var(--text-main);
             letter-spacing: -1px;
-            transition: var(--theme-transition);
         }
 
         header h2 {
-            font-size: 24px;
+            font-size: clamp(18px, 2.2vw, 24px);
             font-weight: 500;
             color: var(--accent);
             margin: 10px 0;
-            transition: color 0.5s ease;
+            min-height: 1.5em;
         }
 
         header p {
             color: var(--text-muted);
             font-weight: 500;
-            font-size: 18px;
-            transition: var(--theme-transition);
+            font-size: clamp(15px, 1.5vw, 18px);
+            margin: 0;
         }
 
-        /* --- Project Grid --- */
+        /* --- Main Project Grid --- */
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
         .projects {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 45px;
+            gap: 40px;
             padding: 40px;
-            flex: 1;
-            max-width: 1200px;
+            max-width: 1320px;
             margin: 0 auto;
-            width: calc(100% - 80px);
+            width: 100%;
         }
 
         .card {
@@ -391,7 +411,7 @@
             flex-direction: column;
             justify-content: space-between;
             box-shadow: var(--clay-shadow);
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), var(--theme-transition);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), var(--theme-transition);
         }
 
         .card:hover {
@@ -399,12 +419,10 @@
         }
 
         .card h2 {
-            margin-top: 0;
-            margin-bottom: 15px;
-            font-size: 24px;
+            margin: 0 0 15px;
+            font-size: 22px;
             font-weight: 700;
             color: var(--text-main);
-            transition: var(--theme-transition);
         }
 
         .card p {
@@ -413,18 +431,19 @@
             font-size: 15px;
             line-height: 1.6;
             font-weight: 500;
-            margin-bottom: 25px;
-            transition: var(--theme-transition);
+            margin: 0 0 25px;
         }
 
-        .card button {
+        .view-btn {
+            display: inline-block;
             margin-top: auto;
             padding: 14px 28px;
             background-color: var(--accent);
             color: var(--accent-text);
-            font-family: "Poppins", sans-serif;
+            font-family: inherit;
             font-weight: 600;
             font-size: 15px;
+            text-decoration: none;
             border: none;
             border-radius: 25px;
             cursor: pointer;
@@ -432,9 +451,9 @@
             transition: transform 0.2s ease, var(--theme-transition);
         }
 
-        .card button:hover,
-        .card button:active {
-            transform: scale(0.95);
+        .view-btn:hover,
+        .view-btn:active {
+            transform: scale(0.96);
             box-shadow: var(--clay-btn-active);
         }
 
@@ -444,16 +463,13 @@
             color: var(--text-muted);
             font-size: 18px;
             font-weight: 500;
-            padding: 40px;
+            padding: 40px 20px;
         }
 
         /* --- Loader --- */
         #loader {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: var(--nav-bg);
             backdrop-filter: blur(8px);
             display: none;
@@ -461,7 +477,10 @@
             align-items: center;
             flex-direction: column;
             z-index: 1000;
-            transition: var(--theme-transition);
+        }
+
+        #loader.active {
+            display: flex;
         }
 
         .spinner {
@@ -471,7 +490,7 @@
             border-radius: 50%;
             box-shadow: var(--clay-shadow);
             position: relative;
-            animation: bounceSpin 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+            animation: bounceSpin 1.4s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
         }
 
         .spinner::after {
@@ -487,29 +506,18 @@
         }
 
         #loader p {
-            margin-top: 30px;
+            margin-top: 28px;
             color: var(--text-main);
             font-weight: 600;
             font-size: 18px;
         }
 
-        @keyframes bounceSpin {
-            0% { transform: rotate(0deg) scale(1); }
-            50% { transform: rotate(180deg) scale(1.1); }
-            100% { transform: rotate(360deg) scale(1); }
-        }
-
-        /* Typing cursor */
+        /* --- Typing Cursor --- */
         .cursor {
             color: var(--accent);
             font-weight: bold;
             margin-left: 3px;
             animation: blink 1s infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
         }
 
         /* --- Footer & Socials --- */
@@ -521,7 +529,6 @@
             flex-direction: column;
             align-items: center;
             gap: 20px;
-            transition: var(--theme-transition);
         }
 
         .social-links {
@@ -539,7 +546,7 @@
             align-items: center;
             color: var(--text-main);
             box-shadow: var(--clay-shadow);
-            transition: transform 0.3s ease, color 0.3s ease, var(--theme-transition);
+            transition: transform 0.25s ease, color 0.25s ease, var(--theme-transition);
             text-decoration: none;
         }
 
@@ -557,75 +564,125 @@
             width: 20px;
             height: 20px;
             fill: currentColor;
-            transition: fill 0.3s ease;
         }
 
         .footer-text {
             color: var(--text-muted);
             font-weight: 500;
+            margin: 0;
         }
 
         /* Sun / Moon Display Logic */
         [data-theme="dark"] .sun-icon { display: none; }
         [data-theme="light"] .moon-icon { display: none; }
-        
+
+        /* Animations */
+        @keyframes spinRing {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes bounceSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Large / 2K Monitor Optimization */
+        @media (min-width: 1800px) {
+            .projects {
+                max-width: 1560px;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 48px;
+            }
+        }
+
         /* Mobile Adjustments */
         @media (max-width: 768px) {
-            nav { padding: 15px 20px; flex-wrap: wrap; gap: 15px; }
-            .nav-search { order: 3; max-width: 100%; margin: 0; }
-            .nav-actions { order: 2; }
-            .projects { padding: 20px; width: calc(100% - 40px); }
-            .notification-dropdown { right: -50px; }
+            nav {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-search {
+                order: 3;
+                max-width: 100%;
+                margin: 0;
+                width: 100%;
+            }
+
+            .nav-actions {
+                order: 2;
+            }
+
+            .projects {
+                padding: 20px;
+                gap: 28px;
+            }
+
+            .notification-dropdown {
+                right: -45px;
+            }
+        }
+
+        /* Reduced Motion Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 
 <body>
-    
+
     <!-- Top Navigation Bar -->
-    <nav>
-        <!-- Logo Left -->
+    <nav aria-label="Main Navigation">
         <div class="nav-logo">
-            <a href="https://engg-angrejsingh.github.io/my-mini-projects/">
-                <img src="https://github.com/engg-angrejsingh.png" alt="Profile Picture" title="Angrej Singh">
+            <a href="https://engg-angrejsingh.github.io/my-mini-projects/" aria-label="Home - Angrej Singh">
+                <img src="https://github.com/engg-angrejsingh.png" alt="Angrej Singh" width="40" height="40" decoding="async">
             </a>
         </div>
 
-        <!-- Search Bar Center -->
-        <div class="nav-search">
-            <svg viewBox="0 0 24 24">
+        <form class="nav-search" role="search" onsubmit="return false;">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" id="searchInput" placeholder="Search projects...">
-        </div>
+            <input type="search" id="searchInput" placeholder="Search projects... (Press /)" aria-label="Search projects" autocomplete="off">
+        </form>
 
-        <!-- Icons Right -->
         <div class="nav-actions">
-            <!-- Notification Icon with Dropdown -->
-            <div class="notification-wrapper">
-                <button class="icon-btn" id="notifBtn" aria-label="Notifications">
-                    <svg viewBox="0 0 24 24">
+            <!-- Notification Dropdown -->
+            <div class="notification-wrapper" id="notifWrapper">
+                <button type="button" class="icon-btn" id="notifBtn" aria-label="Notifications" aria-expanded="false" aria-controls="notifDropdown">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                         <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                     </svg>
-                    <div class="blue-dot" id="notifDot"></div>
+                    <span class="blue-dot" id="notifDot" aria-hidden="true"></span>
                 </button>
-                
-                <!-- The Notification Popup -->
-                <div class="notification-dropdown" id="notifDropdown">
+
+                <div class="notification-dropdown" id="notifDropdown" role="region" aria-label="Recent Activity">
                     <div class="notif-header">Recent Activity</div>
                     <div class="notif-item">
                         <strong>GitHub Push</strong>
-                        <p>commit -m "Refactored dark mode transitions for smooth UI"</p>
+                        <p>commit -m "Added Weather App with live AQI & animated scenes"</p>
                         <span class="notif-time">Just now</span>
                     </div>
                 </div>
             </div>
-            
-            <!-- Theme Toggle Button -->
-            <button class="icon-btn theme-toggle" id="themeToggleBtn" aria-label="Toggle Theme">
-                <svg class="sun-icon" viewBox="0 0 24 24">
+
+            <!-- Theme Toggle -->
+            <button type="button" class="icon-btn theme-toggle" id="themeToggleBtn" aria-label="Toggle dark or light theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="12" cy="12" r="5"></circle>
                     <line x1="12" y1="1" x2="12" y2="3"></line>
                     <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -636,7 +693,7 @@
                     <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
                     <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
                 </svg>
-                <svg class="moon-icon" viewBox="0 0 24 24">
+                <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
             </button>
@@ -645,35 +702,33 @@
 
     <header>
         <h1>Hi, I'm Angrej Singh</h1>
-        <h2><span id="typing"></span><span class="cursor">|</span></h2>
+        <h2><span id="typing"></span><span class="cursor" aria-hidden="true">|</span></h2>
         <p>Collection of small web development projects</p>
     </header>
 
-    <section class="projects" id="project-container"></section>
+    <main>
+        <section class="projects" id="project-container" aria-label="Mini Projects List"></section>
+    </main>
 
-    <div id="loader">
-        <div class="spinner"></div>
+    <div id="loader" role="status" aria-live="polite" aria-label="Loading project">
+        <div class="spinner" aria-hidden="true"></div>
         <p>Loading project...</p>
     </div>
 
-    <!-- Footer with Social Icons -->
     <footer>
         <div class="social-links">
-            <!-- GitHub -->
-            <a href="https://github.com/engg-angrejsingh" target="_blank" class="social-icon" aria-label="GitHub">
-                <svg viewBox="0 0 24 24">
+            <a href="https://github.com/engg-angrejsingh" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
                 </svg>
             </a>
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/angrej-singh-a8a839373/" target="_blank" class="social-icon" aria-label="LinkedIn">
-                <svg viewBox="0 0 24 24">
+            <a href="https://www.linkedin.com/in/angrej-singh-a8a839373/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
                 </svg>
             </a>
-            <!-- X (Twitter) -->
-            <a href="https://x.com/AngrejSingh_Dev" target="_blank" class="social-icon" aria-label="X (Twitter)">
-                <svg viewBox="0 0 24 24">
+            <a href="https://x.com/AngrejSingh_Dev" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="X (Twitter)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
                 </svg>
             </a>
@@ -682,55 +737,7 @@
     </footer>
 
     <script>
-        // --- Dark/Light Mode Logic ---
-        const themeToggleBtn = document.getElementById("themeToggleBtn");
-        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-        let currentTheme = localStorage.getItem('theme');
-
-        if (!currentTheme) {
-            currentTheme = systemPrefersDark.matches ? 'dark' : 'light';
-        }
-        document.documentElement.setAttribute('data-theme', currentTheme);
-
-        themeToggleBtn.addEventListener("click", () => {
-            currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', currentTheme);
-            localStorage.setItem('theme', currentTheme);
-            
-            // Spin animation
-            themeToggleBtn.querySelector('svg:not([style*="display: none"])').style.transform = 'rotate(360deg)';
-            setTimeout(() => {
-                themeToggleBtn.querySelectorAll('svg').forEach(svg => svg.style.transform = 'none');
-            }, 500);
-        });
-
-        systemPrefersDark.addEventListener('change', (e) => {
-            if (!localStorage.getItem('theme')) {
-                const newTheme = e.matches ? 'dark' : 'light';
-                document.documentElement.setAttribute('data-theme', newTheme);
-            }
-        });
-
-        // --- Notification Logic ---
-        const notifBtn = document.getElementById("notifBtn");
-        const notifDropdown = document.getElementById("notifDropdown");
-        const notifDot = document.getElementById("notifDot");
-
-        notifBtn.addEventListener("click", (e) => {
-            e.stopPropagation(); // Prevent closing immediately
-            notifDropdown.classList.toggle("show");
-            // Hide the blue dot permanently once clicked
-            if (notifDot) notifDot.style.opacity = '0';
-        });
-
-        // Close dropdown when clicking anywhere else
-        document.addEventListener("click", (e) => {
-            if (!notifDropdown.contains(e.target) && e.target !== notifBtn) {
-                notifDropdown.classList.remove("show");
-            }
-        });
-
-        // --- Projects Data & Search Logic ---
+        // --- Projects Data (Pre-sorted Once) ---
         const projectsData = [
             { title: "Calculator", description: "Simple web calculator for basic arithmetic.", url: "./Calculator/" },
             { title: "To-Do List", description: "Task manager to add and manage daily tasks.", url: "./Todo-List/" },
@@ -738,105 +745,165 @@
             { title: "Bubble Hit Game", description: "Hit the correct bubble before the timer runs out.", url: "./Bubble_Hit_Game/" },
             { title: "Image Editor", description: "Edit images instantly with powerful canvas filters.", url: "./Image-Editor/" },
             { title: "Typing Game", description: "Test how fast you can type with this dynamic speed test.", url: "./Typing_Game/" },
-            { title: "Gallery Hub", description: "A dynamic visual hub to view an image collection with a full-screen lightbox zoom.", url: "./Gallery_Hub/" }
-        ];
+            { title: "Gallery Hub", description: "A dynamic visual hub to view an image collection with a full-screen lightbox zoom.", url: "./Gallery_Hub/" },
+            { title: "Weather App", description: "Live weather and AQI dashboard with GPS location tracking, city, and animated weather scenes.", url: "./Weather_App/" }
+        ].sort((a, b) => a.title.localeCompare(b.title));
 
-        const projectContainer = document.getElementById("project-container");
-        const searchInput = document.getElementById("searchInput");
+        const elements = {
+            themeToggleBtn: document.getElementById("themeToggleBtn"),
+            notifWrapper: document.getElementById("notifWrapper"),
+            notifBtn: document.getElementById("notifBtn"),
+            notifDropdown: document.getElementById("notifDropdown"),
+            notifDot: document.getElementById("notifDot"),
+            projectContainer: document.getElementById("project-container"),
+            searchInput: document.getElementById("searchInput"),
+            loader: document.getElementById("loader"),
+            typing: document.getElementById("typing")
+        };
 
+        // --- Dark / Light Mode Logic ---
+        const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+        elements.themeToggleBtn.addEventListener("click", () => {
+            const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", nextTheme);
+            localStorage.setItem("theme", nextTheme);
+
+            elements.themeToggleBtn.classList.remove("spinning");
+            void elements.themeToggleBtn.offsetWidth; // Restart animation cleanly
+            elements.themeToggleBtn.classList.add("spinning");
+        });
+
+        systemPrefersDark.addEventListener("change", (e) => {
+            if (!localStorage.getItem("theme")) {
+                document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
+            }
+        });
+
+        // --- Notification Dropdown Logic ---
+        function setNotifOpen(isOpen) {
+            elements.notifDropdown.classList.toggle("show", isOpen);
+            elements.notifBtn.setAttribute("aria-expanded", String(isOpen));
+            if (isOpen && elements.notifDot) {
+                elements.notifDot.classList.add("hidden");
+            }
+        }
+
+        elements.notifBtn.addEventListener("click", () => {
+            const isOpen = !elements.notifDropdown.classList.contains("show");
+            setNotifOpen(isOpen);
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!elements.notifWrapper.contains(e.target)) {
+                setNotifOpen(false);
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                setNotifOpen(false);
+            } else if (e.key === "/" && document.activeElement !== elements.searchInput) {
+                e.preventDefault();
+                elements.searchInput.focus();
+            }
+        });
+
+        // --- Project Rendering (XSS-Safe with DocumentFragment) ---
         function renderProjects(filterText = "") {
-            projectContainer.innerHTML = "";
-            const filteredData = projectsData.filter(p => 
-                p.title.toLowerCase().includes(filterText.toLowerCase()) || 
-                p.description.toLowerCase().includes(filterText.toLowerCase())
-            ).sort((a, b) => a.title.localeCompare(b.title));
+            const query = filterText.trim().toLowerCase();
+            const filtered = query
+                ? projectsData.filter(
+                    (p) => p.title.toLowerCase().includes(query) || p.description.toLowerCase().includes(query)
+                )
+                : projectsData;
 
-            if (filteredData.length === 0) {
-                projectContainer.innerHTML = `<p class="no-results">No projects found matching "${filterText}"</p>`;
-                return;
+            const fragment = document.createDocumentFragment();
+
+            if (!filtered.length) {
+                const emptyMsg = document.createElement("p");
+                emptyMsg.className = "no-results";
+                emptyMsg.textContent = `No projects found matching "${filterText.trim()}"`;
+                fragment.appendChild(emptyMsg);
+            } else {
+                filtered.forEach((project) => {
+                    const card = document.createElement("article");
+                    card.className = "card";
+
+                    const heading = document.createElement("h2");
+                    heading.textContent = project.title;
+
+                    const desc = document.createElement("p");
+                    desc.textContent = project.description;
+
+                    const link = document.createElement("a");
+                    link.className = "view-btn";
+                    link.href = project.url;
+                    link.textContent = "View Project";
+
+                    card.append(heading, desc, link);
+                    fragment.appendChild(card);
+                });
             }
 
-            filteredData.forEach(project => {
-                const card = document.createElement("div");
-                card.className = "card";
-                card.innerHTML = `
-                    <h2>${project.title}</h2>
-                    <p>${project.description}</p>
-                    <button class="view-btn" data-url="${project.url}">View Project</button>
-                `;
-                projectContainer.appendChild(card);
-            });
+            elements.projectContainer.replaceChildren(fragment);
         }
 
         renderProjects();
 
-        searchInput.addEventListener("input", (e) => {
+        elements.searchInput.addEventListener("input", (e) => {
             renderProjects(e.target.value);
         });
 
-        document.addEventListener("DOMContentLoaded", () => {
-            const loader = document.getElementById("loader");
+        // --- Fast Navigation Loader (Still Supports Middle-Click / Ctrl+Click New Tab) ---
+        elements.projectContainer.addEventListener("click", (e) => {
+            const link = e.target.closest(".view-btn");
+            if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
 
-            if (loader) {
-                loader.style.display = "flex";
-                setTimeout(() => {
-                    loader.style.display = "none";
-                }, 700);
-            }
-
-            document.addEventListener("click", function (e) {
-                if (e.target.classList.contains("view-btn")) {
-                    const url = e.target.dataset.url;
-                    if (loader) loader.style.display = "flex";
-                    setTimeout(() => {
-                        window.location.href = url;
-                    }, 700);
-                }
-            });
-
-            // Typing effect
-            const words = [
-                "C • C++ • Java • Python • JavaScript",
-                "Frontend Developer",
-                "JavaScript Developer",
-                "Building Web Projects",
-                "Web Developer"
-            ];
-
-            const typingElement = document.getElementById("typing");
-
-            if (typingElement) {
-                let wordIndex = 0;
-                let charIndex = 0;
-                let deleting = false;
-
-                function typeEffect() {
-                    const word = words[wordIndex];
-
-                    if (!deleting) {
-                        typingElement.textContent = word.substring(0, charIndex++);
-                        if (charIndex > word.length) {
-                            deleting = true;
-                            setTimeout(typeEffect, 1500);
-                            return;
-                        }
-                    } else {
-                        typingElement.textContent = word.substring(0, charIndex--);
-                        if (charIndex < 0) {
-                            deleting = false;
-                            wordIndex = (wordIndex + 1) % words.length;
-                        }
-                    }
-                    setTimeout(typeEffect, deleting ? 50 : 120);
-                }
-                typeEffect();
-            }
+            e.preventDefault();
+            elements.loader.classList.add("active");
+            setTimeout(() => {
+                window.location.href = link.href;
+            }, 250);
         });
 
-        window.addEventListener("pageshow", function () {
-            const loader = document.getElementById("loader");
-            if (loader) loader.style.display = "none";
+        window.addEventListener("pageshow", () => {
+            elements.loader.classList.remove("active");
         });
+
+        // --- Typing Effect ---
+        const words = [
+            "C • C++ • Java • Python • JavaScript",
+            "Frontend Developer",
+            "JavaScript Developer",
+            "Building Web Projects",
+            "Web Developer"
+        ];
+
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            const currentWord = words[wordIndex];
+            charIndex += isDeleting ? -1 : 1;
+            elements.typing.textContent = currentWord.slice(0, charIndex);
+
+            let delay = isDeleting ? 45 : 100;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                isDeleting = true;
+                delay = 1400;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                delay = 300;
+            }
+
+            setTimeout(typeEffect, delay);
+        }
+
+        typeEffect();
     </script>
 </body>
 
